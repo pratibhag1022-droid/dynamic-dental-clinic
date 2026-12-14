@@ -9,11 +9,11 @@ export default function TreatmentsSection() {
     <section
       id="treatments"
       aria-labelledby="treatments-heading"
-      className="w-full bg-[#d6e9fc] px-5 py-12 md:px-6 md:py-16"
+      className="w-full bg-[#d6e9fc] px-4 py-12 sm:px-5 md:px-6 md:py-16"
     >
       <div className="mx-auto max-w-[1140px]">
         {/* Centered Header */}
-        <header className="mb-10 text-center">
+        <header className="mb-8 text-center sm:mb-10">
           <span className="mb-3 inline-flex items-center rounded-full border border-solid border-[#1b528c] bg-[#071e38] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#38bdf8]">
             OUR TREATMENTS
           </span>
@@ -30,7 +30,7 @@ export default function TreatmentsSection() {
         </header>
 
         {/* Compact Responsive 4x2 Showcase Grid */}
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 min-[460px]:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {TREATMENTS.map((item, index) => {
             const indexLabel = String(index + 1).padStart(2, "0");
 

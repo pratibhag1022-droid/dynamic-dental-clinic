@@ -5,9 +5,15 @@
   background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;
-  padding: 52px 20px 56px;
+  padding: 44px 14px 48px;
   overflow: hidden;
   width: 100%;
+}
+
+@media (min-width: 640px) {
+  .section {
+    padding: 52px 20px 56px;
+  }
 }
 
 @media (min-width: 768px) {
@@ -111,7 +117,7 @@
 
 .heading {
   margin: 0;
-  font-size: clamp(28px, 3.4vw, 38px);
+  font-size: clamp(23px, 6vw, 38px);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -121,10 +127,16 @@
 
 .subtitle {
   margin: 0;
-  font-size: 15.5px;
+  font-size: 14px;
   font-weight: 500;
   color: #0b2d52;
   line-height: 1.5;
+}
+
+@media (min-width: 640px) {
+  .subtitle {
+    font-size: 15.5px;
+  }
 }
 
 /* Carousel Viewport & Track */
@@ -150,16 +162,22 @@
 
 .slide {
   flex: 0 0 calc(100% / var(--slides-to-show, 3));
-  padding: 0 9px;
+  padding: 0 6px;
   box-sizing: border-box;
   display: flex;
+}
+
+@media (min-width: 640px) {
+  .slide {
+    padding: 0 9px;
+  }
 }
 
 /* Flat Deep-Navy Testimonial Card */
 .card {
   width: 100%;
   border-radius: 18px;
-  padding: 20px 20px 18px;
+  padding: 18px 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -173,6 +191,12 @@
     transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.3s ease,
     border-color 0.3s ease;
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: 20px 20px 18px;
+  }
 }
 
 @media (hover: hover) {

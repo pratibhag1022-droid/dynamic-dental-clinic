@@ -21,11 +21,11 @@ import { HERO_STATS, NAV_LINKS } from "@/data/clinicData";
 function StatBadgeIcon({ index }: { index: number }) {
   if (index === 0) {
     return (
-      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-solid border-white/25 bg-white/15 text-white shadow-inner">
+      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-solid border-white/25 bg-white/15 text-white shadow-inner sm:h-11 sm:w-11">
         <svg
           viewBox="0 0 24 24"
           fill="currentColor"
-          className="h-5 w-5"
+          className="h-4 w-4 sm:h-5 sm:w-5"
           aria-hidden="true"
         >
           <path d="M4 17.5L3 8L7.8 12L12 6.5L16.2 12L21 8L20 17.5H4ZM4.5 19H19.5V20.5H4.5V19Z" />
@@ -35,11 +35,11 @@ function StatBadgeIcon({ index }: { index: number }) {
   }
   if (index === 1) {
     return (
-      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-solid border-white/25 bg-white/15 text-white shadow-inner">
+      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-solid border-white/25 bg-white/15 text-white shadow-inner sm:h-11 sm:w-11">
         <svg
           viewBox="0 0 24 24"
           fill="currentColor"
-          className="h-5 w-5"
+          className="h-4 w-4 sm:h-5 sm:w-5"
           aria-hidden="true"
         >
           <path d="M8.2 3C6.1 3 4.8 4.6 4.8 6.8C4.8 8.7 5.9 10.1 6.6 12H17.4C18.1 10.1 19.2 8.7 19.2 6.8C19.2 4.6 17.9 3 15.8 3C14.1 3 13 3.9 12 3.9C11 3.9 9.9 3 8.2 3ZM8.5 13.8H15.5L14.6 16H9.4L8.5 13.8ZM9.7 17.5H14.3L13.4 20.8C13.2 21.5 12.6 22 12 22C11.4 22 10.8 21.5 10.6 20.8L9.7 17.5Z" />
@@ -49,11 +49,11 @@ function StatBadgeIcon({ index }: { index: number }) {
   }
   if (index === 2) {
     return (
-      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-solid border-white/25 bg-white/15 text-white shadow-inner">
+      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-solid border-white/25 bg-white/15 text-white shadow-inner sm:h-11 sm:w-11">
         <svg
           viewBox="0 0 24 24"
           fill="currentColor"
-          className="h-5 w-5"
+          className="h-4 w-4 sm:h-5 sm:w-5"
           aria-hidden="true"
         >
           <path d="M7.5 3.5C5.2 3.5 4 5.3 4 7.7C4 10.5 5.6 12.5 6.3 16.2C6.8 19 7.6 21 9 21C10.2 21 10.8 17.5 12 17.5C13.2 17.5 13.8 21 15 21C16.4 21 17.2 19 17.7 16.2C18.4 12.5 20 10.5 20 7.7C20 5.3 18.8 3.5 16.5 3.5C14.7 3.5 13.4 4.7 12 4.7C10.6 4.7 9.3 3.5 7.5 3.5Z" />
@@ -62,8 +62,8 @@ function StatBadgeIcon({ index }: { index: number }) {
     );
   }
   return (
-    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-solid border-white/25 bg-white/15 text-white shadow-inner">
-      <AutoAwesomeIcon sx={{ fontSize: 21 }} />
+    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-solid border-white/25 bg-white/15 text-white shadow-inner sm:h-11 sm:w-11">
+      <AutoAwesomeIcon sx={{ fontSize: { xs: 18, sm: 21 } }} />
     </span>
   );
 }
@@ -107,8 +107,8 @@ export default function HeaderHero() {
   return (
     <div id="home" className="w-full bg-[#06234d]">
       {/* Deep Navy Sticky Navigation Bar */}
-      <header className="sticky top-0 z-50 w-full bg-[#06234d] px-5 shadow-md md:px-6">
-        <div className="mx-auto flex h-[76px] max-w-[1180px] items-center justify-between gap-4">
+      <header className="sticky top-0 z-50 w-full bg-[#06234d] px-4 shadow-md sm:px-5 md:px-6">
+        <div className="mx-auto flex h-[68px] max-w-[1180px] items-center justify-between gap-3 sm:h-[76px] sm:gap-4">
           {/* Mobile Menu Trigger */}
           <div className="flex items-center lg:hidden">
             <IconButton
@@ -129,21 +129,35 @@ export default function HeaderHero() {
               e.preventDefault();
               handleNavClick("#home");
             }}
-            className="inline-flex shrink-0 items-center rounded-xl bg-white px-2.5 py-1 shadow-sm"
+            className="inline-flex shrink-0 items-center rounded-xl bg-white px-2 py-1 shadow-sm sm:px-2.5"
           >
             <img
               src="/images/ddclogo1.png"
               alt="Dynamic Dental Care Thane West"
               width={144}
               height={64}
-              className="block h-12 w-auto object-contain sm:h-14"
+              className="block h-10 w-auto object-contain sm:h-12 lg:h-14"
             />
           </a>
+
+          {/* Compact Mobile Book Now CTA */}
+          <div className="flex shrink-0 items-center sm:hidden">
+            <a
+              href="#contactform"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick("#contactform");
+              }}
+              className="inline-flex items-center whitespace-nowrap rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-[#06234d] no-underline shadow-sm"
+            >
+              <span>Book Now</span>
+            </a>
+          </div>
 
           {/* Desktop Navigation Links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-7 lg:flex"
+            className="hidden items-center gap-4 lg:flex xl:gap-7"
           >
             {NAV_LINKS.map((link, idx) => (
               <a
@@ -153,7 +167,7 @@ export default function HeaderHero() {
                   e.preventDefault();
                   handleNavClick(link.href);
                 }}
-                className={`pb-0.5 text-[15px] font-semibold tracking-tight text-white no-underline transition-colors duration-200 hover:text-[#9be0ff] ${
+                className={`pb-0.5 text-[13.5px] font-semibold tracking-tight whitespace-nowrap text-white no-underline transition-colors duration-200 hover:text-[#9be0ff] xl:text-[15px] ${
                   idx === 0
                     ? "border-0 border-b-2 border-solid border-white/85"
                     : ""
@@ -172,7 +186,7 @@ export default function HeaderHero() {
                 e.preventDefault();
                 handleNavClick("#contactform");
               }}
-              className="inline-flex items-center rounded-full bg-white px-6 py-2.5 text-sm font-bold text-[#06234d] no-underline shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e6f3fc] hover:text-[#06234d]"
+              className="inline-flex items-center whitespace-nowrap rounded-full bg-white px-4 py-2 text-[13px] font-bold text-[#06234d] no-underline shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e6f3fc] hover:text-[#06234d] xl:px-6 xl:py-2.5 xl:text-sm"
             >
               <span>Book Appointment</span>
             </a>
@@ -246,20 +260,20 @@ export default function HeaderHero() {
         />
 
         {/* Hero Foreground Container */}
-        <div className="relative z-10 mx-auto max-w-[1180px] px-5 pt-10 pb-8 sm:pt-14 sm:pb-10 md:px-6 lg:pt-16 lg:pb-12">
+        <div className="relative z-10 mx-auto max-w-[1180px] px-4 pt-8 pb-7 sm:px-5 sm:pt-14 sm:pb-10 md:px-6 lg:pt-16 lg:pb-12">
           <div className="max-w-[540px]">
             {/* Welcome Pill Badge */}
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-solid border-[#cbdcf0] bg-white/95 px-3.5 py-1.5 shadow-[0_4px_14px_rgba(6,35,77,0.06)]">
-              <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#e0edff] text-[#1d5fb8]">
+            <div className="mb-4 inline-flex max-w-full items-center gap-2 rounded-full border border-solid border-[#cbdcf0] bg-white/95 px-3 py-1.5 shadow-[0_4px_14px_rgba(6,35,77,0.06)] sm:px-3.5">
+              <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#e0edff] text-[#1d5fb8]">
                 <VerifiedUserIcon sx={{ fontSize: 12 }} />
               </span>
-              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#1e3a5f]">
+              <span className="text-[10px] font-bold uppercase tracking-[0.11em] text-[#1e3a5f] sm:text-[11px] sm:tracking-[0.14em]">
                 WELCOME TO DYNAMIC DENTAL CARE
               </span>
             </div>
 
             {/* Bold 2-Line Headline */}
-            <h1 className="m-0 text-[34px] font-extrabold leading-[1.09] tracking-tight text-[#082341] sm:text-[44px] lg:text-[50px]">
+            <h1 className="m-0 text-[30px] font-extrabold leading-[1.1] tracking-tight text-[#082341] sm:text-[44px] lg:text-[50px]">
               <span className="block">Your Trusted Dental</span>
               <span className="block">
                 Clinic in <span className="text-[#1d5fb8]">Thane West</span>
@@ -267,21 +281,21 @@ export default function HeaderHero() {
             </h1>
 
             {/* Clinic Description */}
-            <p className="mt-4 mb-0 max-w-[490px] text-[15px] leading-relaxed text-[#334155] sm:text-[16px]">
+            <p className="mt-4 mb-0 max-w-[490px] text-[14.5px] leading-relaxed text-[#334155] sm:text-[16px]">
               From relieving tooth pain and replacing missing teeth to enhancing
               your smile, experience personalised dental care with experienced
               dental surgeons, modern technology and a patient-first approach.
             </p>
 
             {/* Primary & Secondary Action Pills */}
-            <div className="mt-6 flex flex-wrap items-center gap-3.5">
+            <div className="mt-6 flex flex-col gap-3 min-[440px]:flex-row min-[440px]:flex-wrap min-[440px]:items-center sm:gap-3.5">
               <a
                 href="#contactform"
                 onClick={(e) => {
                   e.preventDefault();
                   handleNavClick("#contactform");
                 }}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#1b57ad] to-[#2563eb] px-6 py-3 text-[14.5px] font-bold text-white no-underline shadow-[0_10px_24px_rgba(29,95,184,0.32)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#164a96] hover:to-[#1d5fb8] hover:text-white"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#1b57ad] to-[#2563eb] px-6 py-3 text-[14.5px] font-bold text-white no-underline shadow-[0_10px_24px_rgba(29,95,184,0.32)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#164a96] hover:to-[#1d5fb8] hover:text-white min-[440px]:w-auto"
               >
                 <span>Book Appointment</span>
                 <CalendarTodayOutlinedIcon sx={{ fontSize: 16 }} />
@@ -293,7 +307,7 @@ export default function HeaderHero() {
                   e.preventDefault();
                   handleNavClick("#treatments");
                 }}
-                className="inline-flex items-center gap-2 rounded-full border border-solid border-[#cbd5e1] bg-white px-6 py-3 text-[14.5px] font-semibold text-[#082341] no-underline shadow-[0_4px_14px_rgba(6,35,77,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1d5fb8] hover:bg-[#f8fbff] hover:text-[#082341]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-solid border-[#cbd5e1] bg-white px-6 py-3 text-[14.5px] font-semibold text-[#082341] no-underline shadow-[0_4px_14px_rgba(6,35,77,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1d5fb8] hover:bg-[#f8fbff] hover:text-[#082341] min-[440px]:w-auto"
               >
                 <span>Explore Treatments</span>
                 <ArrowForwardIcon sx={{ fontSize: 17 }} />
@@ -301,18 +315,18 @@ export default function HeaderHero() {
             </div>
 
             {/* 2x2 Dark Navy Stat Cards */}
-            <div className="mt-7 grid max-w-[495px] grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-3.5">
+            <div className="mt-7 grid max-w-[495px] grid-cols-1 gap-2.5 min-[360px]:grid-cols-2 sm:gap-3.5">
               {HERO_STATS.map((stat, idx) => (
                 <div
                   key={stat.label}
-                  className="flex items-center gap-3.5 rounded-2xl border border-solid border-[#38bdf8]/25 bg-gradient-to-br from-[#0b2b54] via-[#072040] to-[#051833] px-4 py-3.5 shadow-[0_14px_28px_rgba(6,35,77,0.24),inset_0_1px_0_rgba(125,211,252,0.18)]"
+                  className="flex items-center gap-2.5 rounded-2xl border border-solid border-[#38bdf8]/25 bg-gradient-to-br from-[#0b2b54] via-[#072040] to-[#051833] px-3 py-3 shadow-[0_14px_28px_rgba(6,35,77,0.24),inset_0_1px_0_rgba(125,211,252,0.18)] sm:gap-3.5 sm:px-4 sm:py-3.5"
                 >
                   <StatBadgeIcon index={idx} />
                   <div className="min-w-0">
-                    <div className="text-[21px] font-extrabold leading-tight tracking-tight text-white">
+                    <div className="text-[18px] font-extrabold leading-tight tracking-tight text-white sm:text-[21px]">
                       {stat.count.toLocaleString("en-IN")}+
                     </div>
-                    <div className="mt-0.5 text-[12px] font-medium text-[#cbd5e1]">
+                    <div className="mt-0.5 text-[11px] font-medium leading-tight text-[#cbd5e1] sm:text-[12px]">
                       {stat.label}
                     </div>
                   </div>
@@ -336,9 +350,9 @@ export default function HeaderHero() {
             />
           </svg>
 
-          <div className="bg-gradient-to-b from-[#062552] to-[#041b3d] px-5 pt-1 pb-6 md:px-6 md:pb-7">
+          <div className="bg-gradient-to-b from-[#062552] to-[#041b3d] px-4 pt-1 pb-6 sm:px-5 md:px-6 md:pb-7">
             <div className="mx-auto max-w-[1060px] rounded-2xl border border-solid border-white/20 bg-[#0b3164]/75 px-4 py-3.5 shadow-sm backdrop-blur-md">
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+              <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-4 lg:gap-0">
                 {TRUST_HIGHLIGHTS.map(({ label, Icon }, idx) => (
                   <div
                     key={label}

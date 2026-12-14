@@ -188,7 +188,7 @@ export default function DoctorsSection() {
     <section
       id="Doctors"
       aria-labelledby="specialists-heading"
-      className="w-full overflow-hidden bg-[#ebf4fe] px-5 py-16 md:px-6 lg:py-24"
+      className="w-full overflow-hidden bg-[#ebf4fe] px-4 py-12 sm:px-5 sm:py-16 md:px-6 lg:py-24"
     >
       <div className="mx-auto max-w-[1140px]">
         {/* Editorial Section Header */}
@@ -197,7 +197,7 @@ export default function DoctorsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.05 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mb-12 max-w-2xl text-center lg:mb-16"
+          className="mx-auto mb-9 max-w-2xl text-center sm:mb-12 lg:mb-16"
         >
           <span className="mb-3 inline-flex items-center rounded-full border border-solid border-[#1b528c] bg-[#071e38] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#38bdf8]">
             MEET YOUR DENTISTS
@@ -205,12 +205,12 @@ export default function DoctorsSection() {
 
           <h2
             id="specialists-heading"
-            className="m-0 text-3xl font-bold tracking-tight text-[#071e38] sm:text-4xl"
+            className="m-0 text-2xl font-bold tracking-tight text-[#071e38] sm:text-3xl md:text-4xl"
           >
             Experienced Dentists. Personalised Dental Care.
           </h2>
 
-          <p className="mt-3 mb-0 text-[15.5px] leading-relaxed text-[#0b2d52] sm:text-base">
+          <p className="mt-3 mb-0 text-[15px] leading-relaxed text-[#0b2d52] sm:text-base">
             Led by our founders with over 23 years of combined clinical
             experience, Dynamic Dental Care brings together restorative,
             cosmetic, implant and general dentistry to address your individual
@@ -219,7 +219,7 @@ export default function DoctorsSection() {
         </motion.header>
 
         {/* Editorial Split-Row Stack */}
-        <div className="flex flex-col gap-10 lg:gap-12">
+        <div className="flex flex-col gap-8 sm:gap-10 lg:gap-12">
           {DOCTORS.map((doctor, index) => (
             <motion.article
               key={doctor.id}
@@ -232,11 +232,11 @@ export default function DoctorsSection() {
                 delay: prefersReducedMotion ? 0 : index * 0.08,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="premium-dark-box group grid grid-cols-1 items-center gap-7 rounded-3xl p-6 md:grid-cols-12 md:gap-10 md:p-8 lg:gap-12 lg:p-10"
+              className="premium-dark-box group flex flex-col gap-0 rounded-3xl p-5 sm:p-6 md:grid md:grid-cols-12 md:items-center md:gap-10 md:p-8 lg:gap-12 lg:p-10"
             >
               {/* Left Column: Clean Tall Rounded-Rectangle Portrait */}
-              <div className="md:col-span-5 lg:col-span-4">
-                <div className="relative mx-auto w-full max-w-[340px] md:max-w-none">
+              <div className="order-2 mb-5 md:order-none md:col-span-5 md:mb-0 lg:col-span-4">
+                <div className="relative mx-auto w-full max-w-[290px] sm:max-w-[330px] md:max-w-none">
                   <div className="aspect-[3/4] w-full overflow-hidden rounded-2xl border border-solid border-[#38bdf8]/35 bg-[#071e38] shadow-[0_14px_34px_rgba(7,30,56,0.35)]">
                     <img
                       src={doctor.image}
@@ -300,9 +300,9 @@ export default function DoctorsSection() {
               </div>
 
               {/* Right Column: Left-Aligned Editorial Typography, Metadata, Specialties & CTA */}
-              <div className="flex h-full flex-col justify-center text-left md:col-span-7 lg:col-span-8">
+              <div className="contents text-left md:col-span-7 md:flex md:h-full md:flex-col md:justify-center lg:col-span-8">
                 {/* Inline Editorial Metadata Row */}
-                <div className="flex flex-wrap items-center gap-2.5">
+                <div className="order-4 flex flex-wrap items-center justify-center gap-2.5 md:order-none md:justify-start">
                   <span className="inline-flex items-center rounded-full border border-solid border-[#1b528c] bg-[#071e38] px-3 py-1 text-xs font-semibold text-[#38bdf8]">
                     {doctor.founderBadge}
                   </span>
@@ -312,25 +312,25 @@ export default function DoctorsSection() {
                 </div>
 
                 {/* Role Eyebrow */}
-                <p className="mt-4 mb-0 text-xs font-bold uppercase tracking-[0.16em] text-[#38bdf8]">
+                <p className="order-3 mt-0 mb-2.5 text-center text-xs font-bold uppercase tracking-[0.16em] text-[#38bdf8] md:order-none md:mt-4 md:mb-0 md:text-left">
                   {doctor.role}
                 </p>
 
                 {/* Doctor Name */}
-                <h3 className="mt-1.5 mb-0 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                <h3 className="order-1 mt-0 mb-4 text-center text-2xl font-bold tracking-tight text-white sm:text-3xl md:order-none md:mt-1.5 md:mb-0 md:text-left">
                   {doctor.name}
                 </h3>
 
                 {/* Concise Bio */}
-                <p className="mt-3.5 mb-0 max-w-2xl text-[15.5px] leading-relaxed text-white/80">
+                <p className="order-5 mt-4 mb-0 max-w-2xl text-[15px] leading-relaxed text-white/80 sm:text-[15.5px] md:order-none md:mt-3.5">
                   {doctor.shortBio}
                 </p>
-                <p className="mt-3 mb-0 max-w-2xl text-[15.5px] leading-relaxed text-white/80">
+                <p className="order-6 mt-3 mb-0 max-w-2xl text-[15px] leading-relaxed text-white/80 sm:text-[15.5px] md:order-none">
                   {doctor.secondaryBio}
                 </p>
 
                 {/* Specialty Tags */}
-                <div className="mt-5 flex flex-wrap gap-2">
+                <div className="order-7 mt-5 flex flex-wrap gap-2 md:order-none">
                   {doctor.specialties.map((specialty) => (
                     <span
                       key={specialty}
@@ -342,11 +342,11 @@ export default function DoctorsSection() {
                 </div>
 
                 {/* Cleanly Aligned Direct Consultation Link */}
-                <div className="mt-7 border-0 border-t border-solid border-[#38bdf8]/20 pt-6">
+                <div className="order-8 mt-6 border-0 border-t border-solid border-[#38bdf8]/20 pt-5 sm:mt-7 sm:pt-6 md:order-none">
                   <a
                     href="#contactform"
                     onClick={handleBookClick}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#0ea5e9] px-6 py-3 text-sm font-bold text-[#071e38] no-underline shadow-[0_10px_24px_rgba(7,30,56,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#38bdf8] hover:text-[#071e38]"
+                    className="inline-flex w-full max-w-full items-center justify-center gap-2 rounded-full bg-[#0ea5e9] px-5 py-3 text-center text-sm font-bold leading-snug text-[#071e38] no-underline shadow-[0_10px_24px_rgba(7,30,56,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#38bdf8] hover:text-[#071e38] sm:w-auto sm:px-6"
                   >
                     <span>{doctor.ctaLabel}</span>
                   </a>

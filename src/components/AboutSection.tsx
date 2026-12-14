@@ -331,7 +331,7 @@ export default function AboutSection() {
             </motion.div>
           </div>
 
-          {/* Right Column: Editorial Story */}
+          {/* Right Column: Editorial Story (display: contents on mobile/tablet so heading sits above image) */}
           <motion.div
             className={styles.rightCol}
             variants={rightContainerVariants}
@@ -339,17 +339,19 @@ export default function AboutSection() {
             whileInView="visible"
             viewport={{ once: true, amount: 0.01 }}
           >
-            <motion.span variants={rightItemVariants} className={styles.eyebrow}>
-              {THANE_ABOUT.eyebrow}
-            </motion.span>
+            <div className={styles.aboutHeaderGroup}>
+              <motion.span variants={rightItemVariants} className={styles.eyebrow}>
+                {THANE_ABOUT.eyebrow}
+              </motion.span>
 
-            <motion.h2
-              id="about-thane-heading"
-              variants={rightItemVariants}
-              className={styles.headline}
-            >
-              {THANE_ABOUT.heading}
-            </motion.h2>
+              <motion.h2
+                id="about-thane-heading"
+                variants={rightItemVariants}
+                className={styles.headline}
+              >
+                {THANE_ABOUT.heading}
+              </motion.h2>
+            </div>
 
             <motion.p variants={rightItemVariants} className={styles.story}>
               {THANE_ABOUT.intro}

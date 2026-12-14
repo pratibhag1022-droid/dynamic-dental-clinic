@@ -182,13 +182,13 @@ export default function EquipmentsSection() {
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => handleMobileToggle(index)}
-                  className="flex w-full cursor-pointer items-center justify-between gap-3 border-0 bg-transparent px-5 py-4 text-left"
+                  className="flex w-full cursor-pointer items-center justify-between gap-3 border-0 bg-transparent px-4 py-4 text-left sm:px-5"
                 >
-                  <div className="flex items-center gap-3.5">
-                    <span className="inline-flex h-6 min-w-[30px] items-center justify-center rounded-full bg-[#0ea5e9] px-2 text-xs font-bold tracking-wider text-[#071e38] tabular-nums">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className="inline-flex h-6 min-w-[30px] shrink-0 items-center justify-center rounded-full bg-[#0ea5e9] px-2 text-xs font-bold tracking-wider text-[#071e38] tabular-nums">
                       {item.number}
                     </span>
-                    <span className="text-base font-bold text-white">
+                    <span className="text-sm font-bold text-white sm:text-base">
                       {item.title}
                     </span>
                   </div>

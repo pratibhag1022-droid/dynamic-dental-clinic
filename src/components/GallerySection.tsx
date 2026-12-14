@@ -23,17 +23,17 @@ const STAGE_CONFIG: Record<
 > = {
   mobile: {
     offsets: [-1, 0, 1],
-    cardWidth: 268,
+    cardWidth: 260,
     photoHeight: 330,
-    translateByDistance: { 0: 0, 1: 118 },
+    translateByDistance: { 0: 0, 1: 108 },
     scaleByDistance: { 0: 1, 1: 0.84 },
     rotateByDistance: { 0: 0, 1: 8 },
   },
   tablet: {
     offsets: [-2, -1, 0, 1, 2],
-    cardWidth: 330,
-    photoHeight: 400,
-    translateByDistance: { 0: 0, 1: 196, 2: 330 },
+    cardWidth: 310,
+    photoHeight: 390,
+    translateByDistance: { 0: 0, 1: 168, 2: 278 },
     scaleByDistance: { 0: 1, 1: 0.85, 2: 0.72 },
     rotateByDistance: { 0: 0, 1: 10, 2: 16 },
   },
@@ -178,19 +178,19 @@ export default function GallerySection() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(212,175,55,0.14)_0%,rgba(15,30,46,0)_62%)]"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1200px] px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <div className="relative z-10 mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         {/* Section Header */}
-        <header className="mx-auto mb-10 max-w-2xl text-center lg:mb-12">
+        <header className="mx-auto mb-8 max-w-2xl text-center sm:mb-10 lg:mb-12">
           <span className="mb-3 inline-flex items-center rounded-full border border-solid border-[#D4AF37]/45 bg-[#D4AF37]/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#D4AF37]">
             SMILE GALLERY
           </span>
           <h2
             id="smile-gallery-heading"
-            className="m-0 text-3xl font-bold tracking-tight text-white sm:text-4xl"
+            className="m-0 text-2xl font-bold tracking-tight text-white sm:text-4xl"
           >
             Smile Gallery at Dynamic Dental Care
           </h2>
-          <p className="mt-2.5 mb-0 text-[15px] leading-relaxed text-white/75 sm:text-base">
+          <p className="mt-2.5 mb-0 text-[14.5px] leading-relaxed text-white/75 sm:text-base">
             Real moments, confident smiles, and gentle care inside our Thane
             West clinic.
           </p>
@@ -204,7 +204,7 @@ export default function GallerySection() {
           onPointerUp={handleStagePointerUp}
           onPointerCancel={handleStagePointerCancel}
           style={{ perspective: 1200 }}
-          className="relative mx-auto flex h-[370px] w-full max-w-[1120px] items-center justify-center touch-pan-y select-none sm:h-[440px] lg:h-[500px]"
+          className="relative mx-auto flex h-[350px] w-full max-w-[1120px] items-center justify-center touch-pan-y select-none sm:h-[440px] lg:h-[500px]"
         >
           {cfg.offsets.map((offset) => {
             const itemIndex = (activeIndex + offset + total) % total;
@@ -310,18 +310,18 @@ export default function GallerySection() {
 
                   {/* Bottom Center Overlay: Title, Caption & CLICK TO VIEW */}
                   {isCenter && (
-                    <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-                      <div className="flex items-end justify-between gap-3">
-                        <div className="min-w-0">
-                          <h3 className="m-0 truncate text-base font-bold text-white sm:text-lg">
+                    <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-5">
+                      <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-3">
+                        <div className="w-full min-w-0">
+                          <h3 className="m-0 truncate text-sm font-bold text-white sm:text-lg">
                             {item.title}
                           </h3>
-                          <p className="mt-1 mb-0 truncate text-xs text-white/80 sm:text-[13px]">
+                          <p className="mt-0.5 mb-0 truncate text-xs text-white/80 sm:mt-1 sm:text-[13px]">
                             {item.caption}
                           </p>
                         </div>
 
-                        <span className="shrink-0 rounded-full border border-solid border-[#D4AF37]/70 bg-[#D4AF37]/15 px-3 py-1.5 text-[10.5px] font-bold tracking-[0.12em] text-[#D4AF37] uppercase backdrop-blur-sm transition-colors duration-200 group-hover:bg-[#D4AF37] group-hover:text-[#0F1E2E]">
+                        <span className="shrink-0 rounded-full border border-solid border-[#D4AF37]/70 bg-[#D4AF37]/15 px-3 py-1 text-[10px] font-bold tracking-[0.12em] text-[#D4AF37] uppercase backdrop-blur-sm transition-colors duration-200 group-hover:bg-[#D4AF37] group-hover:text-[#0F1E2E] sm:py-1.5 sm:text-[10.5px]">
                           CLICK TO VIEW
                         </span>
                       </div>
@@ -426,7 +426,7 @@ export default function GallerySection() {
                 className="block h-auto max-h-[80vh] w-auto max-w-full rounded-2xl border-2 border-solid border-[#D4AF37]/60 bg-[#091522] object-contain shadow-2xl select-none"
               />
 
-              <div className="mt-4 flex w-full max-w-3xl items-center justify-between gap-4 px-2">
+              <div className="mt-4 flex w-full max-w-3xl flex-col items-start justify-between gap-2.5 px-1 sm:flex-row sm:items-center sm:gap-4 sm:px-2">
                 <div className="min-w-0 flex-1">
                   <motion.div
                     key={`lightbox-caption-${activeIndex}`}
@@ -459,9 +459,9 @@ export default function GallerySection() {
                 goPrev();
               }}
               aria-label="Previous photo"
-              className="fixed top-1/2 left-4 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-solid border-[#D4AF37]/45 bg-[#15283C]/90 text-[#D4AF37] transition hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0F1E2E] md:left-7"
+              className="fixed top-1/2 left-2 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-solid border-[#D4AF37]/45 bg-[#15283C]/90 text-[#D4AF37] transition hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0F1E2E] sm:left-4 sm:h-11 sm:w-11 md:left-7"
             >
-              <ArrowBackIcon sx={{ fontSize: 22 }} />
+              <ArrowBackIcon sx={{ fontSize: 20 }} />
             </button>
 
             <button
@@ -472,9 +472,9 @@ export default function GallerySection() {
                 goNext();
               }}
               aria-label="Next photo"
-              className="fixed top-1/2 right-4 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-solid border-[#D4AF37]/45 bg-[#15283C]/90 text-[#D4AF37] transition hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0F1E2E] md:right-7"
+              className="fixed top-1/2 right-2 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-solid border-[#D4AF37]/45 bg-[#15283C]/90 text-[#D4AF37] transition hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0F1E2E] sm:right-4 sm:h-11 sm:w-11 md:right-7"
             >
-              <ArrowForwardIcon sx={{ fontSize: 22 }} />
+              <ArrowForwardIcon sx={{ fontSize: 20 }} />
             </button>
 
             <button
@@ -485,7 +485,7 @@ export default function GallerySection() {
                 setLightboxOpen(false);
               }}
               aria-label="Close photo viewer"
-              className="fixed top-5 right-5 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-solid border-[#D4AF37]/45 bg-[#15283C]/90 text-[#D4AF37] transition hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0F1E2E]"
+              className="fixed top-4 right-4 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-solid border-[#D4AF37]/45 bg-[#15283C]/90 text-[#D4AF37] transition hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0F1E2E] sm:top-5 sm:right-5 sm:h-11 sm:w-11"
             >
               <CloseIcon sx={{ fontSize: 22 }} />
             </button>

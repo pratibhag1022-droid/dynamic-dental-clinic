@@ -2,8 +2,14 @@
   position: relative;
   width: 100%;
   background: linear-gradient(145deg, #f2f7fc 0%, #e4eef7 55%, #eef5fc 100%);
-  padding: 56px 18px 64px;
+  padding: 44px 14px 52px;
   overflow: hidden;
+}
+
+@media (min-width: 480px) {
+  .section {
+    padding: 56px 18px 64px;
+  }
 }
 
 @media (min-width: 768px) {
@@ -88,7 +94,7 @@
 .heading {
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(32px, 3.6vw, 44px);
+  font-size: clamp(28px, 3.6vw, 44px);
   font-weight: 700;
   line-height: 1.12;
   color: #082341;
@@ -165,12 +171,28 @@
 
 @media (max-width: 480px) {
   .cardHeader {
-    padding: 18px;
-    gap: 14px;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .cardHeaderIcon {
+    padding-right: 12px;
+  }
+
+  .cardHeaderTitle {
+    font-size: 19px;
   }
 
   .formBody {
-    padding: 18px;
+    padding: 16px;
+  }
+
+  .locationInfo {
+    padding: 18px 16px;
+  }
+
+  .directionsBtn {
+    width: 100%;
   }
 }
 
@@ -419,9 +441,30 @@
 }
 
 @media (max-width: 639px) {
+  .hoursCard {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px 18px;
+  }
+
   .hoursDetails {
     padding-left: 0;
     border-left: none;
+  }
+
+  .teamCard {
+    padding: 16px 18px;
+  }
+
+  .teamActions {
+    width: 100%;
+  }
+
+  .callActionBtn,
+  .whatsappActionBtn {
+    flex: 1 1 140px;
+    justify-content: center;
   }
 }
 
@@ -511,11 +554,17 @@
 }
 
 .featureItem {
-  padding: 15px 16px;
+  padding: 14px 14px;
   display: flex;
   align-items: center;
   gap: 10px;
   border-bottom: 1px solid #e2e8f0;
+}
+
+@media (min-width: 1200px) {
+  .featureItem {
+    padding: 15px 16px;
+  }
 }
 
 .featureItem:last-child {
@@ -610,14 +659,16 @@
   justify-content: center;
   gap: 8px;
   width: fit-content;
+  max-width: 100%;
   border: 1px solid #94a3b8;
   background-color: #ffffff;
   color: #082341;
   font-size: 12.5px;
   font-weight: 700;
-  padding: 9px 16px;
+  padding: 9px 14px;
   border-radius: 10px;
   text-decoration: none;
+  text-align: center;
   transition: border-color 0.2s ease, background-color 0.2s ease,
     transform 0.2s ease;
 }
